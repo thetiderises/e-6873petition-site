@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-6873 Petition</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; text-align: center; padding: 20px; margin: 0; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .animation { position: relative; height: 400px; overflow: hidden; border: 2px solid #333; background: linear-gradient(to bottom, #000000 0%, #1a1a2e 50%, #16213e 100%); animation: sunrise 10s ease-in-out infinite; }
+        @keyframes sunrise { 0% { background: linear-gradient(to bottom, #000000 0%, #1a1a2e 50%, #16213e 100%); } 25% { background: linear-gradient(to bottom, #2c3e50 0%, #34495e 50%, #7f8c8d 100%); } 50% { background: linear-gradient(to bottom, #e74c3c 0%, #f39c12 50%, #f1c40f 100%); } 75% { background: linear-gradient(to bottom, #f39c12 0%, #f1c40f 50%, #ecf0f1 100%); } 100% { background: linear-gradient(to bottom, #f1c40f 0%, #ecf0f1 50%, #bdc3c7 100%); } }
+        .element { position: absolute; opacity: 0; transition: opacity 1s ease-in-out; }
+        .red-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #ff0000; color: white; border: none; padding: 15px 30px; font-size: 20px; cursor: pointer; border-radius: 5px; transition: background-color 0.3s; z-index: 5; }
+        .red-button:hover { background-color: #cc0000; }
+        .spark { top: 20%; left: 50%; transform: translateX(-50%); font-size: 24px; color: #ffa500; animation: spark 2s ease-in-out infinite; }
+        @keyframes spark { 0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); } 50% { opacity: 0.5; transform: translateX(-50%) scale(1.2); } }
+        .petition { top: 70%; left: 50%; transform: translateX(-50%); font-size: 24px; color: #d00; }
+        .pdf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+        .pdf-grid img { width: 100%; height: auto; border: 1px solid #ccc; }
+        #hashtag { margin-top: 20px; font-size: 18px; color: #007bff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Animated Site: e-6873 Petition</h1>
+        <div class="animation">
+            <button id="petition-button" class="red-button element" onclick="window.open('https://www.ourcommons.ca/petitions/en/Petition/Details?Petition=e-6873', '_blank')">e-6873 Petition</button>
+            <div id="spark" class="element spark">Sara Baker was the spark, we are the flames</div>
+            <div id="petition" class="element petition">Selur writes again.</div>
+        </div>
+        <div class="pdf-grid">
+            <img src="pdf1.jpg" alt="PDF Page 1">
+            <img src="pdf2.jpg" alt="PDF Page 2">
+            <img src="pdf3.jpg" alt="PDF Page 3">
+            <img src="pdf4.jpg" alt="PDF Page 4">
+            <img src="pdf5.jpg" alt="PDF Page 5">
+            <img src="pdf6.jpg" alt="PDF Page 6">
+        </div>
+        <div id="hashtag">#OurCPPBelongsToUs</div>
+    </div>
+    <script>
+        function animateSequence() {
+            const spark = document.getElementById('spark');
+            const petition = document.getElementById('petition');
+            const button = document.getElementById('petition-button');
+            setTimeout(() => { button.style.opacity = '1'; }, 500);
+            setTimeout(() => { spark.style.opacity = '1'; }, 2000);
+            setTimeout(() => { spark.style.opacity = '0'; petition.style.opacity = '1'; }, 5000);
+            setTimeout(() => { petition.style.opacity = '0'; animateSequence(); }, 10000);
+        }
+        window.onload = animateSequence;
+    </script>
+</body>
+</html>
